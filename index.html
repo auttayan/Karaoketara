@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Music Live Karaoke • ระบบร้องคาราโอเกะออนไลน์</title>
+  <title>ธารา คาราโอเกะ • ระบบร้องคาราโอเกะออนไลน์</title>
 
   <!-- Google Fonts: Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,6 @@
       --purple-light: #9333EA;
       --purple-soft: #F3E8FF;
       --lime: #CCFF00;
-      --lime-soft: #D4FF3E;
       --light-bg: #F6F6FA;
       --light-card: #FFFFFF;
       --dark-bg: #121216;
@@ -31,7 +30,6 @@
       --text-dark: #18181B;
       --text-muted: #71717A;
       --radius-xl: 24px;
-      --radius-lg: 18px;
       --radius-pill: 999px;
     }
 
@@ -57,11 +55,10 @@
       min-height: 100vh;
     }
 
-    /* Desktop / TV Split-Screen Layout */
     @media (min-width: 1024px) {
       .app-shell {
         display: grid;
-        grid-template-columns: 440px 1fr;
+        grid-template-columns: 450px 1fr;
         height: 100vh;
         overflow: hidden;
       }
@@ -77,15 +74,12 @@
         display: flex !important;
         flex-direction: column;
       }
-      .bottom-nav {
-        display: none !important;
-      }
+      .bottom-nav,
       .mobile-back-btn {
         display: none !important;
       }
     }
 
-    /* Mobile View Switching (keeps iframe alive!) */
     @media (max-width: 1023px) {
       .view-discover {
         padding-bottom: 96px;
@@ -112,23 +106,29 @@
     .top-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
     .brand-title {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       white-space: nowrap;
+      color: var(--text-dark);
     }
     .brand-spark {
-      color: var(--lime);
-      text-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
-      font-size: 16px;
+      color: var(--purple);
+      background: var(--lime);
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
     }
 
     .search-box {
@@ -155,13 +155,13 @@
       color: var(--text-dark);
     }
 
-    /* Category Pills (Matching top icon row in mockup) */
+    /* Category Row */
     .cat-row {
       display: flex;
       gap: 10px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
     .cat-row::-webkit-scrollbar { display: none; }
@@ -172,7 +172,7 @@
       align-items: center;
       gap: 10px;
       background: #FFFFFF;
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 18px;
       border: 2px solid transparent;
       cursor: pointer;
@@ -184,14 +184,14 @@
       background: linear-gradient(135deg, #FFFFFF, #F5EEFF);
     }
     .cat-icon {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 12px;
       background: var(--purple-soft);
       color: var(--purple);
       display: grid;
       place-items: center;
-      font-size: 16px;
+      font-size: 15px;
     }
     .cat-chip.active .cat-icon {
       background: var(--purple);
@@ -207,7 +207,7 @@
       color: var(--text-muted);
     }
 
-    /* Hero Featured Card (Now Playing preview) */
+    /* Hero Featured Card */
     .hero-card {
       background: #FFFFFF;
       border-radius: var(--radius-xl);
@@ -328,7 +328,7 @@
     }
     .btn-purple-pill:active { transform: scale(0.96); }
 
-    /* Purple Promo Banner (Direct URL Quick Add) */
+    /* Purple Promo Banner */
     .promo-banner {
       background: linear-gradient(135deg, #7C3AED 0%, #A855F7 55%, #6D28D9 100%);
       border-radius: 20px;
@@ -339,20 +339,11 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 18px;
-      position: relative;
-      overflow: hidden;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(124, 58, 237, 0.22);
     }
-    .promo-banner h4 {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .promo-banner p {
-      font-size: 11px;
-      opacity: 0.9;
-      margin-top: 2px;
-    }
+    .promo-banner h4 { font-size: 15px; font-weight: 700; }
+    .promo-banner p { font-size: 11px; opacity: 0.9; margin-top: 2px; }
     .go-btn {
       width: 46px;
       height: 46px;
@@ -374,17 +365,10 @@
       justify-content: space-between;
       margin-bottom: 12px;
     }
-    .sec-head h3 {
-      font-size: 17px;
-      font-weight: 700;
-    }
-    .sec-head span {
-      font-size: 12px;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
+    .sec-head h3 { font-size: 17px; font-weight: 700; }
+    .sec-head span { font-size: 12px; color: var(--text-muted); cursor: pointer; }
 
-    /* Song Grid (2-column cards like mockup bottom) */
+    /* Song Grid */
     .song-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -409,11 +393,7 @@
       aspect-ratio: 16/10;
       background: #18181B;
     }
-    .song-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .song-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .song-add-float {
       position: absolute;
       right: 8px;
@@ -451,11 +431,14 @@
       justify-content: space-between;
       font-size: 11px;
       color: var(--text-muted);
+      gap: 6px;
     }
-    .song-tag {
-      color: var(--purple);
-      font-weight: 600;
+    .song-meta span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+    .song-tag { color: var(--purple); font-weight: 600; white-space: nowrap; }
 
     /* ==================== RIGHT SCREEN: DARK STAGE ==================== */
     .view-stage {
@@ -464,10 +447,7 @@
       padding-bottom: 96px;
     }
 
-    .stage-top-wrap {
-      position: relative;
-      background: #09090B;
-    }
+    .stage-top-wrap { position: relative; background: #09090B; }
     .stage-header-bar {
       display: flex;
       align-items: center;
@@ -485,7 +465,6 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: background 0.2s;
     }
     .icon-circle-btn:hover { background: rgba(255, 255, 255, 0.2); }
 
@@ -506,10 +485,7 @@
       border-radius: var(--radius-pill);
       cursor: pointer;
     }
-    .mode-btn.active {
-      background: var(--purple);
-      color: #fff;
-    }
+    .mode-btn.active { background: var(--purple); color: #fff; }
 
     .player-frame-box {
       position: relative;
@@ -519,10 +495,7 @@
       background: #000;
       overflow: hidden;
     }
-    #yt-player {
-      width: 100%;
-      height: 100%;
-    }
+    #yt-player { width: 100%; height: 100%; }
     .player-empty {
       position: absolute;
       inset: 0;
@@ -534,11 +507,7 @@
       text-align: center;
       padding: 20px;
     }
-    .player-empty i {
-      font-size: 46px;
-      color: var(--lime);
-      margin-bottom: 10px;
-    }
+    .player-empty i { font-size: 46px; color: var(--lime); margin-bottom: 10px; }
 
     .stage-info {
       padding: 18px 20px 10px;
@@ -547,17 +516,8 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .stage-date {
-      font-size: 12px;
-      color: var(--lime);
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-    .stage-song-title {
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
+    .stage-date { font-size: 12px; color: var(--lime); font-weight: 500; margin-bottom: 4px; }
+    .stage-song-title { font-size: 20px; font-weight: 700; line-height: 1.3; }
     .stage-singer-loc {
       font-size: 13px;
       color: #A1A1AA;
@@ -565,6 +525,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .play-toggle-circle {
       width: 48px;
@@ -581,7 +542,6 @@
     }
     .play-toggle-circle:hover { background: var(--purple); }
 
-    /* Dark Card Sections (Singers / Queue / Controls) */
     .dark-panel {
       margin: 12px 18px;
       background: var(--dark-card);
@@ -597,12 +557,8 @@
       letter-spacing: 0.5px;
     }
     .dark-panel-title::before,
-    .dark-panel-title::after {
-      content: ' — ';
-      color: #52525B;
-    }
+    .dark-panel-title::after { content: ' — '; color: #52525B; }
 
-    /* Singers Avatar Row (Matching "参演艺人" in mockup) */
     .singers-row {
       display: flex;
       gap: 16px;
@@ -611,11 +567,7 @@
       scrollbar-width: none;
     }
     .singers-row::-webkit-scrollbar { display: none; }
-    .singer-item {
-      flex: 0 0 auto;
-      text-align: center;
-      width: 72px;
-    }
+    .singer-item { flex: 0 0 auto; text-align: center; width: 72px; }
     .singer-avatar-wrap {
       position: relative;
       width: 56px;
@@ -646,19 +598,9 @@
       border-radius: 99px;
       border: 1px solid var(--lime);
     }
-    .singer-name {
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .singer-sub {
-      font-size: 10px;
-      color: #71717A;
-    }
+    .singer-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .singer-sub { font-size: 10px; color: #71717A; }
 
-    /* Karaoke Controls Bar */
     .controls-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -677,17 +619,11 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .ctrl-btn i { font-size: 15px; color: var(--lime); }
     .ctrl-btn:hover { background: rgba(124, 58, 237, 0.25); border-color: var(--purple); }
 
-    /* Queue List inside Dark Panel */
-    .queue-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .queue-list { display: flex; flex-direction: column; gap: 10px; }
     .q-item {
       display: flex;
       align-items: center;
@@ -696,32 +632,11 @@
       padding: 8px 10px;
       border-radius: 14px;
     }
-    .q-item img {
-      width: 56px;
-      height: 40px;
-      border-radius: 8px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-    .q-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .q-title {
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .q-singer {
-      font-size: 11px;
-      color: #A1A1AA;
-    }
-    .q-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .q-item img { width: 56px; height: 40px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .q-info { flex: 1; min-width: 0; }
+    .q-title { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .q-singer { font-size: 11px; color: #A1A1AA; }
+    .q-actions { display: flex; gap: 6px; }
     .q-act-btn {
       width: 30px;
       height: 30px;
@@ -735,7 +650,6 @@
     .q-act-btn.bump:hover { background: var(--purple); }
     .q-act-btn.del:hover { background: #EF4444; }
 
-    /* Dual-Tone Sticky Action Pill (Matching Purple + Neon Lime bottom bar) */
     .stage-action-bar {
       position: sticky;
       bottom: 14px;
@@ -819,7 +733,6 @@
       cursor: pointer;
     }
 
-    /* Floating Cheer Emoji Animation */
     .float-emoji {
       position: fixed;
       bottom: 90px;
@@ -843,7 +756,8 @@
   <section class="view-discover" id="viewDiscover">
     <div class="top-bar">
       <div class="brand-title">
-        Karaoke <i class="fa-solid fa-sparkles brand-spark"></i>
+        <span class="brand-spark"><i class="fa-solid fa-microphone-lines"></i></span>
+        ธารา คาราโอเกะ
       </div>
       <form class="search-box" onsubmit="handleSearch(event)">
         <i class="fa-solid fa-magnifying-glass"></i>
@@ -851,27 +765,59 @@
       </form>
     </div>
 
-    <!-- Category Chips -->
+    <!-- Expanded 13 Category Chips -->
     <div class="cat-row" id="catRow">
-      <div class="cat-chip active" onclick="selectCategory('ทั้งหมด', this)">
+      <div class="cat-chip active" onclick="selectCategory('ทั้งหมด', '', this)">
         <div class="cat-icon"><i class="fa-solid fa-fire"></i></div>
         <div class="cat-info"><strong>เพลงฮิต</strong><span>ยอดนิยม</span></div>
       </div>
-      <div class="cat-chip" onclick="selectCategory('ลูกทุ่ง หมอลำ', this)">
-        <div class="cat-icon"><i class="fa-solid fa-guitar"></i></div>
-        <div class="cat-info"><strong>ลูกทุ่ง</strong><span>หมอลำม่วนๆ</span></div>
+      <div class="cat-chip" onclick="selectCategory('ลูกทุ่ง', 'เพลงลูกทุ่งฮิต', this)">
+        <div class="cat-icon"><i class="fa-solid fa-hat-cowboy"></i></div>
+        <div class="cat-info"><strong>ลูกทุ่ง</strong><span>ฮิตติดชาร์ต</span></div>
       </div>
-      <div class="cat-chip" onclick="selectCategory('สตริง ป๊อป', this)">
-        <div class="cat-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+      <div class="cat-chip" onclick="selectCategory('หมอลำ', 'หมอลำซิ่ง ม่วนๆ', this)">
+        <div class="cat-icon"><i class="fa-solid fa-guitar"></i></div>
+        <div class="cat-info"><strong>หมอลำ</strong><span>ม่วนซื่นอีสาน</span></div>
+      </div>
+      <div class="cat-chip" onclick="selectCategory('อินดี้ ไทบ้าน', 'เพลงอินดี้อีสาน ไทบ้าน', this)">
+        <div class="cat-icon"><i class="fa-solid fa-music"></i></div>
+        <div class="cat-info"><strong>ไทบ้าน</strong><span>อินดี้อีสาน</span></div>
+      </div>
+      <div class="cat-chip" onclick="selectCategory('สตริง', 'เพลงสตริงป๊อปฮิต', this)">
+        <div class="cat-icon"><i class="fa-solid fa-headphones"></i></div>
         <div class="cat-info"><strong>สตริง</strong><span>เพลงป๊อป</span></div>
       </div>
-      <div class="cat-chip" onclick="selectCategory('ยุค 90', this)">
+      <div class="cat-chip" onclick="selectCategory('ร็อก', 'เพลงร็อกไทย มันส์ๆ', this)">
+        <div class="cat-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="cat-info"><strong>เพลงร็อก</strong><span>โยกมันส์ๆ</span></div>
+      </div>
+      <div class="cat-chip" onclick="selectCategory('เพื่อชีวิต', 'เพลงเพื่อชีวิตยอดนิยม', this)">
+        <div class="cat-icon"><i class="fa-solid fa-campfire"></i></div>
+        <div class="cat-info"><strong>เพื่อชีวิต</strong><span>ตำนานเพลง</span></div>
+      </div>
+      <div class="cat-chip" onclick="selectCategory('ยุค 90', 'เพลงไทยยุค 90 ฮิต', this)">
         <div class="cat-icon"><i class="fa-solid fa-compact-disc"></i></div>
         <div class="cat-info"><strong>ยุค 90</strong><span>ร้องได้ทุกคน</span></div>
       </div>
-      <div class="cat-chip" onclick="selectCategory('สากล', this)">
+      <div class="cat-chip" onclick="selectCategory('แร็ป ฮิปฮอป', 'เพลงแร็ปไทย T-Pop', this)">
+        <div class="cat-icon"><i class="fa-solid fa-record-vinyl"></i></div>
+        <div class="cat-info"><strong>แร็ป / T-Pop</strong><span>สายตื๊ด</span></div>
+      </div>
+      <div class="cat-chip" onclick="selectCategory('ลูกกรุง', 'เพลงลูกกรุง สุนทราภรณ์', this)">
+        <div class="cat-icon"><i class="fa-solid fa-crown"></i></div>
+        <div class="cat-info"><strong>ลูกกรุง</strong><span>เพลงอมตะ</span></div>
+      </div>
+      <div class="cat-chip" onclick="selectCategory('เพลงคู่', 'เพลงร้องคู่ ชายหญิง', this)">
+        <div class="cat-icon"><i class="fa-solid fa-heart"></i></div>
+        <div class="cat-info"><strong>เพลงคู่</strong><span>ร้องคู่สุดฟิน</span></div>
+      </div>
+      <div class="cat-chip" onclick="selectCategory('สากล', 'English Pop Karaoke', this)">
         <div class="cat-icon"><i class="fa-solid fa-earth-americas"></i></div>
         <div class="cat-info"><strong>สากล</strong><span>Inter Hits</span></div>
+      </div>
+      <div class="cat-chip" onclick="selectCategory('เพลงเด็ก', 'เพลงเด็ก การ์ตูน', this)">
+        <div class="cat-icon"><i class="fa-solid fa-face-smile-beam"></i></div>
+        <div class="cat-info"><strong>เพลงเด็ก</strong><span>น่ารักสดใส</span></div>
       </div>
     </div>
 
@@ -879,7 +825,7 @@
     <div class="hero-card">
       <div class="hero-cover" onclick="openStageMobile()">
         <img id="heroThumb" src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80" alt="Stage">
-        <span class="live-pill"><span class="live-dot"></span> <span id="heroBadgeText">MUSIC LIVE STAGE</span></span>
+        <span class="live-pill"><span class="live-dot"></span> <span id="heroBadgeText">THARA KARAOKE LIVE</span></span>
         <div class="hero-overlay">
           <div class="hero-title" id="heroTitle">ยังไม่มีเพลงกำลังเล่น</div>
           <div class="hero-sub" id="heroSub">เลือกเพลงด้านล่างหรือวางลิงก์ YouTube เพื่อเริ่มร้อง</div>
@@ -905,13 +851,11 @@
 
     <!-- Results / Catalog Section -->
     <div class="sec-head">
-      <h3 id="listTitle">คลังเพลงแนะนำ</h3>
+      <h3 id="listTitle">คลังเพลงยอดนิยม</h3>
       <span onclick="loadCatalog()">ดูทั้งหมด <i class="fa-solid fa-rotate"></i></span>
     </div>
 
-    <div class="song-grid" id="songGrid">
-      <!-- Dynamic Cards -->
-    </div>
+    <div class="song-grid" id="songGrid"></div>
   </section>
 
   <!-- ==================== RIGHT: DARK STAGE & QUEUE ==================== -->
@@ -937,8 +881,8 @@
         <div id="yt-player"></div>
         <div class="player-empty" id="playerEmpty">
           <i class="fa-solid fa-microphone-lines"></i>
-          <h3>เวทีพร้อมแล้ว!</h3>
-          <p style="font-size:13px; color:#A1A1AA; margin-top:4px;">เลือกเพลงที่ต้องการเพื่อเริ่มเปิดเวทีคาราโอเกะ</p>
+          <h3>เวที ธารา คาราโอเกะ พร้อมแล้ว!</h3>
+          <p style="font-size:13px; color:#A1A1AA; margin-top:4px;">เลือกเพลงที่ต้องการเพื่อเริ่มเปิดเวทีร้องเพลงได้เลย</p>
         </div>
       </div>
     </div>
@@ -946,7 +890,7 @@
     <!-- Current Song Info -->
     <div class="stage-info">
       <div style="min-width:0; flex:1;">
-        <div class="stage-date" id="stageStatusText">READY TO SING • LIVE QUEUE</div>
+        <div class="stage-date" id="stageStatusText">THARA KARAOKE • READY TO SING</div>
         <div class="stage-song-title" id="stageTitle">ยังไม่มีเพลงในคิว</div>
         <div class="stage-singer-loc" id="stageSinger">
           <i class="fa-solid fa-user-astronaut"></i> รอผู้ร้องคนแรก...
@@ -981,7 +925,7 @@
       </div>
     </div>
 
-    <!-- Dual-Tone Sticky Bar (Purple + Lime) -->
+    <!-- Dual-Tone Sticky Bar -->
     <div class="stage-action-bar">
       <button class="action-left" onclick="sendCheer()">
         <i class="fa-solid fa-fire"></i> ส่งเสียงเชียร์ (<span id="cheerCount">0</span>)
@@ -1016,26 +960,21 @@
 <script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
-  /**
-   * 1. นำ Web App URL ที่ได้จากการ Deploy Google Apps Script มาวางที่นี่
-   */
-  const GAS_API_URL = 'YOUR_GAS_WEB_APP_URL';
+  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbx6hdd9XDyZ-TweFlZlHTB71AFBOv8t-_QsNb--k86gPEganh_lbmhvO1yRqAwK0ZlT/exec';
 
   let ytPlayer = null;
   let ytReady = false;
   let currentVideoId = '';
+  let currentCategory = 'เพลงฮิต';
   let currentState = { playing: null, queue: [], history: [], hasApiKey: false };
   let catalogCache = [];
-  let playerMode = 'tv'; // 'tv' = เล่นวิดีโอจริง, 'remote' = ปิดเสียง/ควบคุมคิวอย่างเดียว
+  let playerMode = 'tv';
   let playbackRates = [0.75, 1.0, 1.25];
   let rateIdx = 1;
   let isMuted = false;
 
   /* ==================== API CLIENT ==================== */
   async function apiGet(params) {
-    if (GAS_API_URL === 'https://script.google.com/macros/s/AKfycbx6hdd9XDyZ-TweFlZlHTB71AFBOv8t-_QsNb--k86gPEganh_lbmhvO1yRqAwK0ZlT/exec') {
-      throw new Error('กรุณาใส่ลิงก์ GAS_API_URL ในไฟล์ index.html ก่อนใช้งาน');
-    }
     const qs = new URLSearchParams(params).toString();
     const res = await fetch(`${GAS_API_URL}?${qs}`, { method: 'GET' });
     const json = await res.json();
@@ -1044,12 +983,9 @@
   }
 
   async function apiPost(payload) {
-    if (GAS_API_URL === 'YOUR_GAS_WEB_APP_URL') {
-      throw new Error('กรุณาใส่ลิงก์ GAS_API_URL ในไฟล์ index.html ก่อนใช้งาน');
-    }
     const res = await fetch(GAS_API_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // เลี่ยง CORS Preflight
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
     const json = await res.json();
@@ -1059,18 +995,9 @@
 
   /* ==================== INIT & SYNC ==================== */
   window.addEventListener('DOMContentLoaded', () => {
-    if (GAS_API_URL === 'YOUR_GAS_WEB_APP_URL') {
-      Swal.fire({
-        icon: 'warning',
-        title: 'ยังไม่ได้เชื่อม URL ของ GAS',
-        text: 'นำ Web App URL จาก Google Apps Script มาใส่ที่ตัวแปร GAS_API_URL ในไฟล์ index.html',
-        confirmButtonColor: '#7C3AED'
-      });
-      return;
-    }
     refreshState();
     loadCatalog();
-    setInterval(refreshState, 4500); // Sync คิวทุก 4.5 วินาที
+    setInterval(refreshState, 4500);
   });
 
   function onYouTubeIframeAPIReady() {
@@ -1103,11 +1030,12 @@
     }
   }
 
-  async function loadCatalog() {
+  async function loadCatalog(category = 'ทั้งหมด') {
     try {
-      const data = await apiGet({ action: 'getCatalog' });
+      const data = await apiGet({ action: 'getCatalog', category });
       catalogCache = data.items || [];
-      document.getElementById('listTitle').textContent = 'คลังเพลงยอดนิยม';
+      document.getElementById('listTitle').textContent =
+        category === 'ทั้งหมด' ? 'คลังเพลงยอดนิยม' : `หมวดหมู่: ${category}`;
       renderSongGrid(catalogCache);
     } catch (err) {
       console.warn(err);
@@ -1122,17 +1050,25 @@
     await runYouTubeSearch(q);
   }
 
-  async function selectCategory(cat, el) {
+  async function selectCategory(catName, searchQuery, el) {
     document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
     el.classList.add('active');
-    if (cat === 'ทั้งหมด') {
+    currentCategory = catName === 'ทั้งหมด' ? 'เพลงฮิต' : catName;
+
+    if (catName === 'ทั้งหมด') {
       document.getElementById('searchInput').value = '';
-      return loadCatalog();
+      return loadCatalog('ทั้งหมด');
     }
-    await runYouTubeSearch(cat);
+
+    // ถ้ามี API Key จะค้นหา YouTube ให้ตรงหมวดทันที ถ้ายังไม่มีจะกรองจากคลังเพลงในชีต
+    if (currentState.hasApiKey) {
+      await runYouTubeSearch(searchQuery || catName, `หมวดหมู่: ${catName}`);
+    } else {
+      await loadCatalog(catName);
+    }
   }
 
-  async function runYouTubeSearch(q) {
+  async function runYouTubeSearch(q, customHeading = '') {
     Swal.fire({
       title: 'กำลังค้นหาเพลงคาราโอเกะ...',
       allowOutsideClick: false,
@@ -1141,7 +1077,7 @@
     try {
       const data = await apiGet({ action: 'search', q, karaokeOnly: 'true' });
       Swal.close();
-      document.getElementById('listTitle').textContent = `ผลการค้นหา "${q}"`;
+      document.getElementById('listTitle').textContent = customHeading || `ผลการค้นหา "${q}"`;
       renderSongGrid(data.items || []);
     } catch (err) {
       Swal.fire({
@@ -1163,7 +1099,7 @@
   function renderSongGrid(items) {
     const grid = document.getElementById('songGrid');
     if (!items.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:#71717A;">ไม่พบเพลงที่ค้นหา ลองคำอื่นหรือกดวางลิงก์ YouTube</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px; color:#71717A;">ยังไม่มีเพลงในหมวดนี้ ลองค้นหาผ่านช่องด้านบนหรือกดวางลิงก์ YouTube ได้เลย</div>`;
       return;
     }
     grid.innerHTML = items.map((s) => `
@@ -1186,7 +1122,6 @@
   function renderState() {
     const { playing, queue } = currentState;
 
-    // 1. Update Hero Card (Left Screen)
     document.getElementById('heroQueueCount').textContent = `${queue.length} คิว`;
     if (playing) {
       document.getElementById('heroThumb').src = playing.thumbnail;
@@ -1197,23 +1132,21 @@
       document.getElementById('heroSub').textContent = 'เลือกเพลงด้านล่างหรือวางลิงก์ YouTube เพื่อเริ่มร้อง';
     }
 
-    // 2. Update Stage Info (Right Screen)
     document.getElementById('cheerCount').textContent = playing ? playing.cheers : 0;
     if (playing) {
       document.getElementById('playerEmpty').style.display = 'none';
-      document.getElementById('stageStatusText').textContent = `NOW SINGING • ${queue.length} เพลงรอคิว`;
+      document.getElementById('stageStatusText').textContent = `THARA KARAOKE • ${queue.length} เพลงรอคิว`;
       document.getElementById('stageTitle').textContent = playing.title;
       document.getElementById('stageSinger').innerHTML =
         `<i class="fa-solid fa-microphone"></i> ผู้ร้อง: <strong>${escapeHtml(playing.singer)}</strong>` +
         (playing.note ? ` &nbsp;|&nbsp; 💬 ${escapeHtml(playing.note)}` : '');
     } else {
       document.getElementById('playerEmpty').style.display = 'flex';
-      document.getElementById('stageStatusText').textContent = 'READY TO SING • LIVE QUEUE';
+      document.getElementById('stageStatusText').textContent = 'THARA KARAOKE • READY TO SING';
       document.getElementById('stageTitle').textContent = 'ยังไม่มีเพลงในคิว';
       document.getElementById('stageSinger').innerHTML = '<i class="fa-solid fa-user-astronaut"></i> รอผู้ร้องคนแรก...';
     }
 
-    // 3. Render Singers Avatars Row
     const allActive = [];
     if (playing) allActive.push({ ...playing, isNow: true });
     queue.forEach((q, i) => allActive.push({ ...q, isNow: false, order: i + 1 }));
@@ -1234,7 +1167,6 @@
       `).join('');
     }
 
-    // 4. Render Queue List
     const qList = document.getElementById('queueList');
     if (!queue.length) {
       qList.innerHTML = `<div style="text-align:center; font-size:12px; color:#71717A; padding:12px 0;">ยังไม่มีเพลงรอคิว กดเพิ่มเพลงได้เลย</div>`;
@@ -1314,6 +1246,7 @@
         title: song.title,
         channel: song.channel,
         thumbnail: song.thumbnail,
+        category: song.category || currentCategory,
         singer: formValues.singer,
         note: formValues.note
       });
@@ -1326,11 +1259,17 @@
 
   async function openQuickUrlModal() {
     const savedSinger = localStorage.getItem('karaoke_singer') || '';
+    const categories = ['เพลงฮิต', 'ลูกทุ่ง', 'หมอลำ', 'อินดี้ ไทบ้าน', 'สตริง', 'ร็อก', 'เพื่อชีวิต', 'ยุค 90', 'แร็ป ฮิปฮอป', 'ลูกกรุง', 'เพลงคู่', 'สากล', 'เพลงเด็ก'];
+    const catOptions = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+
     const { value: formValues } = await Swal.fire({
       title: 'เพิ่มเพลงด้วยลิงก์ YouTube',
       html: `
         <input id="sw-url" class="swal2-input" placeholder="วางลิงก์ YouTube หรือ Video ID" style="width:88%; margin:6px auto;">
         <input id="sw-title" class="swal2-input" placeholder="ชื่อเพลง (ระบุหรือไม่ก็ได้)" style="width:88%; margin:6px auto;">
+        <select id="sw-cat" class="swal2-select" style="width:88%; margin:6px auto; border:1px solid #d9d9d9; border-radius:4px; padding:10px;">
+          ${catOptions}
+        </select>
         <input id="sw-singer" class="swal2-input" placeholder="ชื่อผู้ร้อง" value="${escapeHtml(savedSinger)}" style="width:88%; margin:6px auto;">
       `,
       showCancelButton: true,
@@ -1342,7 +1281,12 @@
         const singer = document.getElementById('sw-singer').value.trim();
         if (!url) { Swal.showValidationMessage('กรุณาวางลิงก์ YouTube'); return false; }
         if (!singer) { Swal.showValidationMessage('กรุณากรอกชื่อผู้ร้อง'); return false; }
-        return { url, title: document.getElementById('sw-title').value.trim(), singer };
+        return {
+          url,
+          title: document.getElementById('sw-title').value.trim(),
+          category: document.getElementById('sw-cat').value,
+          singer
+        };
       }
     });
 
@@ -1355,6 +1299,7 @@
         action: 'addSong',
         url: formValues.url,
         title: formValues.title || 'เพลงคาราโอเกะจากลิงก์',
+        category: formValues.category,
         singer: formValues.singer
       });
       renderState();
@@ -1441,11 +1386,8 @@
   function togglePlayPause() {
     if (!ytReady || !ytPlayer) return;
     const state = ytPlayer.getPlayerState();
-    if (state === YT.PlayerState.PLAYING) {
-      ytPlayer.pauseVideo();
-    } else {
-      ytPlayer.playVideo();
-    }
+    if (state === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+    else ytPlayer.playVideo();
   }
 
   function updatePlayButtonIcon(isPlaying) {
@@ -1475,7 +1417,6 @@
     document.getElementById('muteIcon').className = isMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
   }
 
-  // เสียงปรบมือสังเคราะห์ด้วย Web Audio API (ไม่ต้องพึ่งไฟล์ภายนอก)
   function playApplauseSfx() {
     spawnFloatEmoji('👏');
     try {
@@ -1511,7 +1452,7 @@
   /* ==================== ADMIN SETTINGS ==================== */
   async function openAdminModal() {
     const { value: choice } = await Swal.fire({
-      title: 'ตั้งค่าแอดมิน',
+      title: 'ตั้งค่าแอดมิน • ธารา คาราโอเกะ',
       input: 'radio',
       inputOptions: {
         apikey: 'ตั้งค่า YouTube API Key',
@@ -1543,6 +1484,7 @@
       if (!vals) return;
       try {
         await apiPost({ action: 'saveApiKey', ...vals });
+        await refreshState();
         Swal.fire('สำเร็จ', 'บันทึก YouTube API Key เรียบร้อยแล้ว', 'success');
       } catch (err) {
         Swal.fire('ผิดพลาด', err.message, 'error');
